@@ -1,99 +1,125 @@
+from PIL import Image, ImageOps, ImageEnhance
 from pathlib import Path
 
-readme = r'''<div align="center">
+src = Path("/mnt/data/photo-.webp")
+out = Path("/mnt/data/README.md")
 
-# Sumit Debnath
+# Create a compact, real ASCII rendering of the uploaded portrait.
+im = Image.open(src).convert("L")
+# Crop toward the face and preserve a portrait aspect ratio.
+w, h = im.size
+crop = im.crop((int(w*0.06), int(h*0.02), int(w*0.96), int(h*0.98)))
+target_w = 64
+target_h = 34
+crop = ImageOps.fit(crop, (target_w, target_h), method=Image.Resampling.LANCZOS)
+crop = ImageEnhance.Contrast(crop).enhance(1.35)
+pixels = list(crop.getdata())
+ramp = " .'`^\",:;Il!i~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
+lines = []
+for y in range(target_h):
+    row = ""
+    for x in range(target_w):
+        v = pixels[y*target_w+x]
+        row += ramp[int(v/256 * (len(ramp)-1))]
+    lines.append(row.rstrip())
+ascii_art = "\n".join(lines)
 
-**Computer Science & Engineering Student · Aspiring Software Developer**
+readme = f"""<div align="center">
 
-I enjoy understanding how software works, solving problems, and turning what I learn into practical projects.
+# `SUMIT DEBNATH`
 
-<p>
-  <a href="https://github.com/sumitdebnath12">
-    <img src="https://img.shields.io/badge/GitHub-sumitdebnath12-181717?style=flat&logo=github" alt="GitHub"/>
-  </a>
-  <a href="https://www.linkedin.com/in/sumit-debnath-38928132b/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-  <a href="mailto:skullcrusher7853@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Contact-6D4AFF?style=flat&logo=gmail&logoColor=white" alt="Email"/>
-  </a>
-</p>
+### `DREAM · PLAN · BUILD · SERVE`
 
-<img src="https://komarev.com/ghpvc/?username=sumitdebnath12&label=Profile%20views&color=64748b&style=flat" alt="Profile views"/>
+`B.Tech CSE Student` &nbsp;|&nbsp; `Aspiring Developer` &nbsp;|&nbsp; `Aspiring Officer`
 
 </div>
 
 ---
 
-## About
+## `01 / PROFILE`
 
-I'm a B.Tech student in Computer Science and Engineering, focused on developing strong programming fundamentals and practical engineering skills.
+```text
+{ascii_art}
+```
 
-- Currently improving my **Python** and **Java** programming skills.
-- Practising **Data Structures & Algorithms** and problem-solving.
-- Exploring **backend development**, databases, networking, and cybersecurity.
-- Interested in building useful software and learning through hands-on projects.
+```text
+> whoami
+  Sumit Debnath
 
-## Technical Skills
+> mission
+  Build useful technology. Keep learning. Serve with purpose.
 
-| Area | Technologies |
+> interests
+  Software Development | Cybersecurity | Networking | Aviation | Defence
+```
+
+## `02 / ABOUT`
+
+- Computer Science and Engineering undergraduate.
+- Interested in building practical software and understanding how systems work.
+- Currently strengthening programming, problem-solving, backend development, and networking fundamentals.
+- Long-term goal: grow into a capable technology professional while pursuing a career of service.
+
+## `03 / TECH STACK`
+
+| Area | Tools and technologies |
 |---|---|
-| Languages | Python · Java · C · C++ |
-| Databases | MySQL · SQL |
-| Backend (learning) | Django · Flask |
-| Tools | Git · GitHub · VS Code · Linux |
+| Languages | Python, Java, C, C++ |
+| Database | MySQL, SQL |
+| Backend | Django, Flask — learning |
+| Tools | Git, GitHub, VS Code |
+| Systems | Linux, Networking fundamentals |
+| Focus areas | DSA, Backend Development, Cybersecurity |
 
-## Current Focus
+## `04 / CURRENTLY LEARNING`
 
-- Writing clean, readable, and maintainable Python code.
-- Strengthening DSA concepts and coding problem-solving.
-- Learning backend development and database integration.
-- Understanding computer networks and practical cybersecurity fundamentals.
+```text
+[+] Data Structures & Algorithms
+[+] Python programming and problem solving
+[+] Backend development
+[+] Computer networks and cybersecurity
+[ ] Build and document more practical projects
+```
 
-## Selected Project
+## `05 / FEATURED PROJECT`
 
-### Network Scanner
-A Python project focused on exploring network scanning and generating a readable PDF report from scan results.
+### Network Scanner — in development
 
-- **Focus:** Python · Networking · Report generation
-- **Status:** In development
-- **Repository:** Add the project link when it is public.
+A Python project focused on basic network discovery and port-scanning concepts, with report generation.
 
-> I’ll add further projects here as they are completed and documented.
+- **Language:** Python
+- **Focus:** Networking fundamentals and scan results
+- **Planned output:** Readable report / PDF
 
-## Coding Profiles
+> More projects will be added as they are completed and documented.
 
-- [LeetCode](https://leetcode.com/u/sumitdebn/)
+## `06 / CODING PROFILES`
+
+- [LeetCode](https://www.leetcode.com/sumitdebn)
 - [Codeforces](https://codeforces.com/profile/sumit_debnath)
-- [Kaggle](https://www.kaggle.com/) — profile link to be added
+- [Kaggle](https://www.kaggle.com/) — profile link not added until the exact username is confirmed.
 
-## GitHub Overview
+## `07 / CONNECT`
 
-<div align="center">
-
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=sumitdebnath12&show_icons=true&hide_border=true&theme=transparent&rank_icon=github" alt="GitHub statistics for Sumit"/>
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=sumitdebnath12&layout=compact&hide_border=true&theme=transparent" alt="Most used programming languages"/>
-
-<img src="https://streak-stats.demolab.com?user=sumitdebnath12&hide_border=true&theme=transparent" alt="GitHub contribution streak"/>
-
-</div>
-
-## Connect
-
-- **Email:** [skullcrusher7853@gmail.com](mailto:skullcrusher7853@gmail.com)
+- **GitHub:** [@sumitdebnath12](https://github.com/sumitdebnath12)
 - **LinkedIn:** [Sumit Debnath](https://www.linkedin.com/in/sumit-debnath-38928132b/)
-- **Instagram:** [@sumitdebn](https://www.instagram.com/sumitdebn/)
+- **Instagram:** [@sumitdebn](https://instagram.com/sumitdebn)
+- **Email:** [skullcrusher7853@gmail.com](mailto:skullcrusher7853@gmail.com)
 
----
+## `08 / PRINCIPLE`
+
+```text
+> stay curious
+> build consistently
+> improve every day
+> keep going_
+```
 
 <div align="center">
 
-*Learn continuously. Build with purpose. Improve through practice.*
+`INDIA  •  DISCIPLINE  •  SERVICE`
 
 </div>
-'''
-
-path = Path("/mnt/data/README.md")
-path.write_text(readme, encoding="utf-8")
-print(f"Created {path} ({path.stat().st_size} bytes)")
+"""
+out.write_text(readme, encoding="utf-8")
+print(f"Created: {out} ({out.stat().st_size} bytes)")
