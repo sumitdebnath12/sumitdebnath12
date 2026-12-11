@@ -1,30 +1,4 @@
-from PIL import Image, ImageOps, ImageEnhance
-from pathlib import Path
-
-src = Path("/mnt/data/photo-.webp")
-out = Path("/mnt/data/README.md")
-
-# Create a compact, real ASCII rendering of the uploaded portrait.
-im = Image.open(src).convert("L")
-# Crop toward the face and preserve a portrait aspect ratio.
-w, h = im.size
-crop = im.crop((int(w*0.06), int(h*0.02), int(w*0.96), int(h*0.98)))
-target_w = 64
-target_h = 34
-crop = ImageOps.fit(crop, (target_w, target_h), method=Image.Resampling.LANCZOS)
-crop = ImageEnhance.Contrast(crop).enhance(1.35)
-pixels = list(crop.getdata())
-ramp = " .'`^\",:;Il!i~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
-lines = []
-for y in range(target_h):
-    row = ""
-    for x in range(target_w):
-        v = pixels[y*target_w+x]
-        row += ramp[int(v/256 * (len(ramp)-1))]
-    lines.append(row.rstrip())
-ascii_art = "\n".join(lines)
-
-readme = f"""<div align="center">
+<div align="center">
 
 # `SUMIT DEBNATH`
 
@@ -39,7 +13,40 @@ readme = f"""<div align="center">
 ## `01 / PROFILE`
 
 ```text
-{ascii_art}
+k\   "(){~`;;;!;"''^;I+{|ruzYYXzzXXYznjjn)~l;;i{1}[?_;i{{{11){`
+k0'  ,|)[:;;";:.    "Ii?1\nzYYXXXYUUXx/j(~I;;:"`:::l~l,+1{1)((,
+daj  ,\(~;i+-_?]?~;'^;!~{\xcYXYXYYYYcr//?i!llI;:`:~i;,^^]1(|||;
+bbpI :/1+])\t/tff/}+!!+-[txvzzXzzYYXvj\(?+iiI::Ii_?+lIiI:[|||\:
+bdkv`,t1}\/tfftt/t\1[][}1\fuccvcvzzcuj\)[]_~i_?)/\|))({]I~\\\|,
+bdbm\lt(/ffff/\(11{[]][}1(\xuuuvuvvunf|)1}[?{/jxrrxrjjt|}?\t/|,
+bddbz+t\frjt\(\\\//|{-+-[})frxunnvunr/1{}[]]})|/tjrjjf///{)tt)`
+ddddm}\trjt|)}}{(//\)1]+_?])frxxnuunt|{]]?]}(/fjrftfttfff/(/t)'
+ddddp(\fjf|}++[1(|(/|{}_+-?[\rxxuunr/)[]][1)|/frft////tfft//t{'
+dddpd\|tf/1?]]i^. .^;_][_+??{jvczvnf(}]]]]]})\trj/([[1|//tftt[ ,
+dddpbt|tt|1}~  l `l; "!~1?_]}fzUJXn/1[??[}[-I,;^:?)(]+])\/ftt[ -
+dddpbr\t\1?; ;/r:    (n~l){][\cYUYu/{[}1]i~? :l`  'l}{[{(\fft[ (
+dddpbx\/([~;:+jX\   :JLz}+{1[|cYUXu/1|\-~[vJI.   ~+..i]{(\fff? u
+dddbU)t/|{}]?~-(n(lirzn/[+~)}/vYUcn/|\~?rc0m(   ;rt+.'~}(/ftt- Y
+dddp\1t//\|(1{[]{/ttf/\//\}{}fvXYcn/\|{1)(fuv}!]nx{il~[|\tftf+`U
+dddp|(ttfjft\\\//tttrrrff/|1(xcUYzuf//fxrttfjfjr\}][{|tffjffj~^L
+ddbO}1ftfjrxxjjrrxnnnxjft\|(fcJCUYcrft/jrjfrrttf/|\|tjrxxrjfjiI/
+ddbJ[)ffjxnunnnuuuvuunxjft|\nXCCLJXujjrfrnnnnnunrrrnuvvuuxrfjl;-
+ddbv1(ffrnvvvvvvcvvvvunxxf\juXJCCJXvnxunxnvcvczzcvccczzzcuxjjI]t
+dddx|\tjxucccczzXXXXzcuunftxnXUXJUcvunuXcnuzXXXXXXYYYYYXcuxrj:{j
+dddn\\frnvczzzXXYYXXcczcnfjrxzYXLYvuunvYYzvcYUUJJJCJUUYXzvxrj,1x
+ddbu\/jrucczXYYYYYXzzzYXurxrxXJLQCcuuuvXUJUYYUJCCLLLJUUYzvxxt:|u
+ddbz(/frnvzYXXYYYYYYUUYXurrrvUCQ0LznuuuXJCQCJUUCLLQLLCJUzunnfi\n
+bpbU)/frnvcXXXUUUJCCJCUznxrxYJ00O0YunuvXJLQLQLCL00000LJYzvnnti{r
+bdbC}(rxxucXYUUUJCLLLLJXuxjuULOZmOJcnnvYJ0OOOQQ0OOZO0LJYzuxxt1(j
+bdbL[{nrxnvzYUJCL00000CYutfcU0mwwZCXnnuYLOmZmOOZO0OOQCUXcvnxj/fx
+bdb0(1xxxncXYUJQ000OZ0QYjfnzYOpbdOCYvvrz0ZmmmmZmmOOO0JYXvvxxj/rn
+bdbC/(jnxuvXYUCLQ0OOO0OvfczXYLwpwLJUYYun0ZmwwwZZmmO0QJXzvvxnffxj
+bdbJ\|fnxnvcYUUJLQ0ZZZLruJJYYJOOQUXC0LUnJmwwwwwmmZO0LJYXcurnj||(
+kdbL({/uxnuvXYUUCC0ZmZJjzJxIIuCJUt;!jCJvXZmwwwwmZO00LJXzvnxn/~|r
+bdbOt1(nxnnvczYUCL0OmZYtvuI ,{rnj|?. {XuzZmwwmZZO000LYXznrxx|(cv
+kbbwx(\nrnuvvcYJJL0OZ0Y/|t/jrt)//uXnf\rtXOZmmZ00QLQCJXXcrrnr)/nr
+kbbpntfnxnnuucXYJCQO0CUu\/xnnnxnuccncutrY0OOZ0QQCJCJYXcnrxnr)|fr
+kbbbzrxrjxnnnvXUJCLQLUXcvrrf\xccczvrrxuzXUL0O0QLCUUzczvnrnurjtrr
 ```
 
 ```text
@@ -120,6 +127,3 @@ A Python project focused on basic network discovery and port-scanning concepts, 
 `INDIA  •  DISCIPLINE  •  SERVICE`
 
 </div>
-"""
-out.write_text(readme, encoding="utf-8")
-print(f"Created: {out} ({out.stat().st_size} bytes)")
