@@ -12,53 +12,11 @@
 
 ## `01 / PROFILE`
 
-```text
-k\   "(){~`;;;!;"''^;I+{|ruzYYXzzXXYznjjn)~l;;i{1}[?_;i{{{11){`
-k0'  ,|)[:;;";:.    "Ii?1\nzYYXXXYUUXx/j(~I;;:"`:::l~l,+1{1)((,
-daj  ,\(~;i+-_?]?~;'^;!~{\xcYXYXYYYYcr//?i!llI;:`:~i;,^^]1(|||;
-bbpI :/1+])\t/tff/}+!!+-[txvzzXzzYYXvj\(?+iiI::Ii_?+lIiI:[|||\:
-bdkv`,t1}\/tfftt/t\1[][}1\fuccvcvzzcuj\)[]_~i_?)/\|))({]I~\\\|,
-bdbm\lt(/ffff/\(11{[]][}1(\xuuuvuvvunf|)1}[?{/jxrrxrjjt|}?\t/|,
-bddbz+t\frjt\(\\\//|{-+-[})frxunnvunr/1{}[]]})|/tjrjjf///{)tt)`
-ddddm}\trjt|)}}{(//\)1]+_?])frxxnuunt|{]]?]}(/fjrftfttfff/(/t)'
-ddddp(\fjf|}++[1(|(/|{}_+-?[\rxxuunr/)[]][1)|/frft////tfft//t{'
-dddpd\|tf/1?]]i^. .^;_][_+??{jvczvnf(}]]]]]})\trj/([[1|//tftt[ ,
-dddpbt|tt|1}~  l `l; "!~1?_]}fzUJXn/1[??[}[-I,;^:?)(]+])\/ftt[ -
-dddpbr\t\1?; ;/r:    (n~l){][\cYUYu/{[}1]i~? :l`  'l}{[{(\fft[ (
-dddpbx\/([~;:+jX\   :JLz}+{1[|cYUXu/1|\-~[vJI.   ~+..i]{(\fff? u
-dddbU)t/|{}]?~-(n(lirzn/[+~)}/vYUcn/|\~?rc0m(   ;rt+.'~}(/ftt- Y
-dddp\1t//\|(1{[]{/ttf/\//\}{}fvXYcn/\|{1)(fuv}!]nx{il~[|\tftf+`U
-dddp|(ttfjft\\\//tttrrrff/|1(xcUYzuf//fxrttfjfjr\}][{|tffjffj~^L
-ddbO}1ftfjrxxjjrrxnnnxjft\|(fcJCUYcrft/jrjfrrttf/|\|tjrxxrjfjiI/
-ddbJ[)ffjxnunnnuuuvuunxjft|\nXCCLJXujjrfrnnnnnunrrrnuvvuuxrfjl;-
-ddbv1(ffrnvvvvvvcvvvvunxxf\juXJCCJXvnxunxnvcvczzcvccczzzcuxjjI]t
-dddx|\tjxucccczzXXXXzcuunftxnXUXJUcvunuXcnuzXXXXXXYYYYYXcuxrj:{j
-dddn\\frnvczzzXXYYXXcczcnfjrxzYXLYvuunvYYzvcYUUJJJCJUUYXzvxrj,1x
-ddbu\/jrucczXYYYYYXzzzYXurxrxXJLQCcuuuvXUJUYYUJCCLLLJUUYzvxxt:|u
-ddbz(/frnvzYXXYYYYYYUUYXurrrvUCQ0LznuuuXJCQCJUUCLLQLLCJUzunnfi\n
-bpbU)/frnvcXXXUUUJCCJCUznxrxYJ00O0YunuvXJLQLQLCL00000LJYzvnnti{r
-bdbC}(rxxucXYUUUJCLLLLJXuxjuULOZmOJcnnvYJ0OOOQQ0OOZO0LJYzuxxt1(j
-bdbL[{nrxnvzYUJCL00000CYutfcU0mwwZCXnnuYLOmZmOOZO0OOQCUXcvnxj/fx
-bdb0(1xxxncXYUJQ000OZ0QYjfnzYOpbdOCYvvrz0ZmmmmZmmOOO0JYXvvxxj/rn
-bdbC/(jnxuvXYUCLQ0OOO0OvfczXYLwpwLJUYYun0ZmwwwZZmmO0QJXzvvxnffxj
-bdbJ\|fnxnvcYUUJLQ0ZZZLruJJYYJOOQUXC0LUnJmwwwwwmmZO0LJYXcurnj||(
-kdbL({/uxnuvXYUUCC0ZmZJjzJxIIuCJUt;!jCJvXZmwwwwmZO00LJXzvnxn/~|r
-bdbOt1(nxnnvczYUCL0OmZYtvuI ,{rnj|?. {XuzZmwwmZZO000LYXznrxx|(cv
-kbbwx(\nrnuvvcYJJL0OZ0Y/|t/jrt)//uXnf\rtXOZmmZ00QLQCJXXcrrnr)/nr
-kbbpntfnxnnuucXYJCQO0CUu\/xnnnxnuccncutrY0OOZ0QQCJCJYXcnrxnr)|fr
-kbbbzrxrjxnnnvXUJCLQLUXcvrrf\xccczvrrxuzXUL0O0QLCUUzczvnrnurjtrr
-```
-
-```text
-> whoami
-  Sumit Debnath
-
-> mission
-  Build useful technology. Keep learning. Serve with purpose.
-
-> interests
-  Software Development | Cybersecurity | Networking | Aviation | Defence
-```
+<div align="center">
+  <img src="assets/profile-ascii.webp" alt="Sumit's halftone ASCII-style portrait" width="420" />
+  <br />
+  <samp>SUMIT DEBNATH • DREAM / PLAN / BUILD / SERVE</samp>
+</div>
 
 ## `02 / ABOUT`
 
