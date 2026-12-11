@@ -13,7 +13,8 @@
 ## `01 / PROFILE`
 
 <div align="center">
-  <img src="assets/profile-ascii.webp" alt="Sumit's halftone ASCII-style portrait" width="420" />
+  <img src="![Uploading devault-ascii-20261211-222132.jpg…]()
+" width="420" />
   <br />
   <samp>SUMIT DEBNATH • DREAM / PLAN / BUILD / SERVE</samp>
 </div>
